@@ -1,3 +1,4 @@
+
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -8,6 +9,22 @@ struct node {
 
 struct node* head = NULL;
 struct node* tail = NULL;
+
+void insertatfront(int value){
+    struct node* newnode = malloc(sizeof(struct node));
+
+    newnode->data = value;
+    newnode->next = NULL;
+
+    if(head == NULL){
+        head = newnode;
+        tail = newnode;
+        return;
+    }
+
+    newnode->next = head;
+    head = newnode;
+}
 
 void deletionatfront(){
     struct node* temp;
@@ -26,18 +43,26 @@ void deletionatfront(){
 
 void deletionatend(){
     struct node* temp;
-    
+
     if(head == NULL){
         return;
     }
+
+    if(head == tail){
+        head = NULL;
+        tail = NULL;
+        return;
+    }
+
     temp = head;
 
     while(temp->next != tail){
         temp = temp->next;
     }
+
     tail = temp;
     tail->next = NULL;
-} 
+}
 
 void print() {
     struct node* temp = head;
@@ -49,7 +74,13 @@ void print() {
 
     printf("NULL\n");
 }
+
 int main() {
+
+    insertatfront(10);
+    insertatfront(20);
+    insertatfront(30);
+    insertatfront(40);
     print();
     deletionatfront();
     print();
@@ -58,4 +89,5 @@ int main() {
 
     return 0;
 }
+
 
